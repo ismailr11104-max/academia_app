@@ -1,4 +1,5 @@
 import 'package:academia_app/core/utils/image_app.dart';
+import 'package:academia_app/feature/auth/presentation/sign_up_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -54,7 +55,7 @@ class SignInBody extends StatelessWidget {
             questionText: 'ليس لديك حساب؟',
             actionText: 'إنشاء حساب',
             onTap: () {
-              // الانتقال لشاشة إنشاء حساب
+              Navigator.of(context).pushNamed(SignUpView.signUpRoute);
             },
           ),
         ],
