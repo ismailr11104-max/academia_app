@@ -42,7 +42,7 @@ class OnboardingBottomActions extends StatelessWidget {
               onPressed: onNext,
               style: ElevatedButton.styleFrom(
                 backgroundColor: ColorsApp.primary,
-                foregroundColor: ColorsApp.whiteColors,
+                foregroundColor: ColorsApp.white,
                 elevation: 0,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(14),
@@ -52,7 +52,7 @@ class OnboardingBottomActions extends StatelessWidget {
                 isLastPage ? 'ابدأ' : 'التالي',
                 style: TextStyleApp.bold16.copyWith(
                   fontSize: 15,
-                  color: ColorsApp.whiteColors,
+                  color: ColorsApp.white,
                 ),
               ),
             ),

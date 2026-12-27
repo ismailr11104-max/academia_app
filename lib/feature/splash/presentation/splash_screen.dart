@@ -51,7 +51,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 Text(
                   'Academia',
                   style: TextStyle(
-                    color: ColorsApp.whiteColors,
+                    color: ColorsApp.white,
                     fontSize: 34,
                     fontWeight: FontWeight.w800,
                     letterSpacing: -0.5,

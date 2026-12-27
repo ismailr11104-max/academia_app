@@ -14,7 +14,7 @@ class OnboardingView extends StatelessWidget {
     return BlocProvider(
       create: (context) => OnboardingBloc(),
       child: const Scaffold(
-        backgroundColor: ColorsApp.whiteColors,
+        backgroundColor: ColorsApp.white,
         body: SafeArea(child: OnboardingBody()),
       ),
     );
