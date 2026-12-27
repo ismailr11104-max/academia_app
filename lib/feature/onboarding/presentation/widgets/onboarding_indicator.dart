@@ -23,9 +23,7 @@ class OnboardingIndicator extends StatelessWidget {
           height: 6,
           width: isActive ? 24 : 6,
           decoration: BoxDecoration(
-            color: isActive
-                ? ColorsApp.indicatorActive
-                : ColorsApp.indicatorInactive,
+            color: isActive ? ColorsApp.primaryAccent : ColorsApp.primarySoft,
             borderRadius: BorderRadius.circular(12),
           ),
         );
