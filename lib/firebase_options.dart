@@ -63,13 +63,14 @@ class DefaultFirebaseOptions {
     projectId: 'academia-app-e6fe4',
     storageBucket: 'academia-app-e6fe4.firebasestorage.app',
   );
-
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyD8FkJAUAJRxFBSQ41PHJjAZfi5iEtboww',
     appId: '1:567638375695:ios:78ad25ce7f00b10738927a',
     messagingSenderId: '567638375695',
     projectId: 'academia-app-e6fe4',
     storageBucket: 'academia-app-e6fe4.firebasestorage.app',
+    androidClientId: '567638375695-cp74glj0p89q4liqc3o63mlgh978hsv8.apps.googleusercontent.com',
+    iosClientId: '567638375695-i6vbej75lpmg6upe17plqf39esi1db2d.apps.googleusercontent.com',
     iosBundleId: 'com.ismail.academiaApp',
   );
 }

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Academia App</string>
+    <string name="facebook_app_id">1168841192425097</string>
+    <string name="fb_login_protocol_scheme">fb1168841192425097</string>
+    <string name="facebook_client_token">e25db1c8dc7ee30dad93574f21662591</string>
+</resources>
