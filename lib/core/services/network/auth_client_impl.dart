@@ -1,3 +1,4 @@
+import 'package:academia_app/core/enums/social_provider.dart';
 import 'package:academia_app/core/model/user_model.dart';
 import 'package:academia_app/core/services/network/auth_client.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -60,5 +61,69 @@ class AuthClientImpl implements AuthClient {
     }
 
     return UserModel.fromFireBase(updatedUser);
+  }
+
+  @override
+  Future<UserModel> signInWithIdToken(
+    SocialProvider provider,
+    String idToken,
+  ) async {
+    final AuthCredential credential;
+
+    switch (provider) {
+      case SocialProvider.google:
+        credential = GoogleAuthProvider.credential(idToken: idToken);
+
+      case SocialProvider.facebook:
+        throw FirebaseAuthException(
+          code: 'unsupported-token',
+          message: 'Facebook does not support ID token sign-in.',
+        );
+    }
+
+    final result = await _firebaseAuth.signInWithCredential(credential);
+
+    final user = result.user;
+
+    if (user == null) {
+      throw FirebaseAuthException(
+        code: 'social-sign-in-failed',
+        message: 'Failed to sign in with ${provider.name}.',
+      );
+    }
+
+    return UserModel.fromFireBase(user);
+  }
+
+  @override
+  Future<UserModel> signInWithAccessToken(
+    SocialProvider provider,
+    String accessToken,
+  ) async {
+    final AuthCredential credential;
+
+    switch (provider) {
+      case SocialProvider.google:
+        throw FirebaseAuthException(
+          code: 'unsupported-token',
+          message: 'Google requires an ID token.',
+        );
+
+      case SocialProvider.facebook:
+        credential = FacebookAuthProvider.credential(accessToken);
+    }
+
+    final result = await _firebaseAuth.signInWithCredential(credential);
+
+    final user = result.user;
+
+    if (user == null) {
+      throw FirebaseAuthException(
+        code: 'social-sign-in-failed',
+        message: 'Failed to sign in with ${provider.name}.',
+      );
+    }
+
+    return UserModel.fromFireBase(user);
   }
 }
