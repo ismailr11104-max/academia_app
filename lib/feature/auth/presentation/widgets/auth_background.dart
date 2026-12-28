@@ -70,31 +70,33 @@ class _AuthBackgroundState extends State<AuthBackground>
       child: Stack(
         clipBehavior: Clip.hardEdge,
         children: [
-          AnimatedBuilder(
-            animation: _controller,
-            builder: (context, child) {
-              return Stack(
-                children: [
-                  Positioned(
-                    top: -80 + _floatAnimation.value,
-                    left: -90 - (_floatAnimation.value * 0.6),
-                    child: Transform.scale(
-                      scale: _scaleAnimation.value,
-                      child: child,
+          Positioned.fill(
+            child: AnimatedBuilder(
+              animation: _controller,
+              builder: (context, child) {
+                return Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    Positioned(
+                      top: -80 + _floatAnimation.value,
+                      left: -90 - (_floatAnimation.value * 0.6),
+                      child: Transform.scale(
+                        scale: _scaleAnimation.value,
+                        child: const _BackgroundCircle(),
+                      ),
                     ),
-                  ),
-                  Positioned(
-                    top: 150 - _floatAnimation.value,
-                    right: -110 + (_floatAnimation.value * 0.6),
-                    child: Transform.scale(
-                      scale: 2 - _scaleAnimation.value,
-                      child: child,
+                    Positioned(
+                      top: 150 - _floatAnimation.value,
+                      right: -110 + (_floatAnimation.value * 0.6),
+                      child: Transform.scale(
+                        scale: 2 - _scaleAnimation.value,
+                        child: const _BackgroundCircle(),
+                      ),
                     ),
-                  ),
-                ],
-              );
-            },
-            child: const _BackgroundCircle(),
+                  ],
+                );
+              },
+            ),
           ),
           SafeArea(child: widget.child),
         ],
