@@ -1,3 +1,4 @@
+import 'package:academia_app/core/enums/social_provider.dart';
 import 'package:academia_app/core/model/user_model.dart';
 
 abstract class AuthClient {
@@ -8,4 +9,10 @@ abstract class AuthClient {
     required String email,
     required String password,
   });
+  Future<UserModel> signInWithIdToken(SocialProvider provider, String idToken);
+
+  Future<UserModel> signInWithAccessToken(
+    SocialProvider provider,
+    String accessToken,
+  );
 }

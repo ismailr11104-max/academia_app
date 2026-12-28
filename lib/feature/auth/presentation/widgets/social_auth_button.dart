@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 class SocialAuthButton extends StatelessWidget {
   final String text;
   final Widget icon;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
 
   const SocialAuthButton({
     super.key,

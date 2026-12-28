@@ -2,23 +2,32 @@ import 'package:academia_app/core/services/network/auth_client.dart';
 import 'package:academia_app/core/services/network/auth_client_impl.dart';
 import 'package:academia_app/feature/auth/data/data_sources/email_auth_datasource.dart';
 import 'package:academia_app/feature/auth/data/data_sources/email_auth_datasource_impl.dart';
+import 'package:academia_app/feature/auth/data/data_sources/social_auth_datasource.dart';
+import 'package:academia_app/feature/auth/data/data_sources/social_auth_datasource_impl.dart';
 import 'package:academia_app/feature/auth/data/repositories/email_auth_repository_impl.dart';
+import 'package:academia_app/feature/auth/data/repositories/social_auth_repository_impl.dart';
 import 'package:academia_app/feature/auth/domain/repositories/email_auth_repository.dart';
+import 'package:academia_app/feature/auth/domain/repositories/social_auth_repository.dart';
 import 'package:academia_app/feature/auth/domain/use_cases/sign_in_usecase.dart';
+import 'package:academia_app/feature/auth/domain/use_cases/sign_in_with_facebook_usecase.dart';
+import 'package:academia_app/feature/auth/domain/use_cases/sign_in_with_google_usecase.dart';
 import 'package:academia_app/feature/auth/domain/use_cases/sign_up_usecase.dart';
+import 'package:academia_app/feature/auth/presentation/bloc/sign_in/sign_in_bloc.dart';
 import 'package:academia_app/feature/auth/presentation/bloc/sign_up/sign_up_bloc.dart';
+import 'package:academia_app/feature/auth/presentation/bloc/social_auth/social_auth_bloc.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get_it/get_it.dart';
-
-import '../../feature/auth/presentation/bloc/sign_in/sign_in_bloc.dart';
 
 final sl = GetIt.instance;
 
 Future<void> initDependencies() async {
+  // Firebase
   sl.registerLazySingleton<FirebaseAuth>(() => FirebaseAuth.instance);
 
+  // Auth Client
   sl.registerLazySingleton<AuthClient>(() => AuthClientImpl(sl()));
 
+  // Email Authentication
   sl.registerLazySingleton<EmailAuthDataSource>(
     () => EmailAuthDataSourceImpl(sl()),
   );
@@ -34,4 +43,25 @@ Future<void> initDependencies() async {
   sl.registerLazySingleton<SignUpUseCase>(() => SignUpUseCase(sl()));
 
   sl.registerFactory<SignUpBloc>(() => SignUpBloc(sl()));
+
+  // Social Authentication
+  sl.registerLazySingleton<SocialAuthDataSource>(
+    () => SocialAuthDataSourceImpl(sl()),
+  );
+
+  sl.registerLazySingleton<SocialAuthRepository>(
+    () => SocialAuthRepositoryImpl(sl()),
+  );
+
+  sl.registerLazySingleton<SignInWithGoogleUseCase>(
+    () => SignInWithGoogleUseCase(sl()),
+  );
+
+  sl.registerLazySingleton<SignInWithFacebookUseCase>(
+    () => SignInWithFacebookUseCase(sl()),
+  );
+
+  sl.registerFactory<SocialAuthBloc>(
+    () => SocialAuthBloc(googleUseCase: sl(), facebookUseCase: sl()),
+  );
 }
