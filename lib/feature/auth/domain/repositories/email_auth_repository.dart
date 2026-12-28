@@ -7,4 +7,10 @@ abstract class EmailAuthRepository {
     required String email,
     required String password,
   });
+
+  Future<Either<Failure, UserEntities>> signUp({
+    required String fullName,
+    required String email,
+    required String password,
+  });
 }
