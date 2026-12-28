@@ -1,6 +1,6 @@
 import 'package:academia_app/feature/auth/domain/use_cases/sign_in_usecase.dart';
-import 'package:academia_app/feature/auth/presentation/bloc/sign_in_event.dart';
-import 'package:academia_app/feature/auth/presentation/bloc/sign_in_state.dart';
+import 'package:academia_app/feature/auth/presentation/bloc/sign_in/sign_in_event.dart';
+import 'package:academia_app/feature/auth/presentation/bloc/sign_in/sign_in_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class SignInBloc extends Bloc<SignInEvent, SignInState> {
