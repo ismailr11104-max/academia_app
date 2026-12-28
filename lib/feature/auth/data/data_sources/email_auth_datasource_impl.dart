@@ -8,11 +8,18 @@ class EmailAuthDataSourceImpl implements EmailAuthDataSource {
   EmailAuthDataSourceImpl(this._authClient);
 
   @override
-  Future<UserModel> signIn({
+  Future<UserModel> signIn({required String email, required String password}) {
+    return _authClient.signIn(email: email, password: password);
+  }
+
+  @override
+  Future<UserModel> signUp({
+    required String fullName,
     required String email,
     required String password,
   }) {
-    return _authClient.signIn(
+    return _authClient.signUp(
+      fullName: fullName,
       email: email,
       password: password,
     );

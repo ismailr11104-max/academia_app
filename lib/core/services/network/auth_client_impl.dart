@@ -27,4 +27,38 @@ class AuthClientImpl implements AuthClient {
     }
     return UserModel.fromFireBase(user);
   }
+
+  @override
+  Future<UserModel> signUp({
+    required String fullName,
+    required String email,
+    required String password,
+  }) async {
+    final credential = await _firebaseAuth.createUserWithEmailAndPassword(
+      email: email,
+      password: password,
+    );
+    final user = credential.user;
+
+    if (user == null) {
+      throw FirebaseAuthException(
+        code: 'user-not-found',
+        message: 'User account could not be created.',
+      );
+    }
+
+    await user.updateDisplayName(fullName);
+    await user.reload();
+
+    final updatedUser = _firebaseAuth.currentUser;
+
+    if (updatedUser == null) {
+      throw FirebaseAuthException(
+        code: 'user-not-found',
+        message: 'User account could not be retrieved.',
+      );
+    }
+
+    return UserModel.fromFireBase(updatedUser);
+  }
 }

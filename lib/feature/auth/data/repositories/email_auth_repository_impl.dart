@@ -22,4 +22,23 @@ class EmailAuthRepositoryImpl implements EmailAuthRepository {
       return Left(ErrorHandler.handle(error));
     }
   }
+
+  @override
+  Future<Either<Failure, UserEntities>> signUp({
+    required String fullName,
+    required String email,
+    required String password,
+  }) async {
+    try {
+      final user = await _dataSource.signUp(
+        fullName: fullName,
+        email: email,
+        password: password,
+      );
+
+      return Right(user);
+    } catch (error) {
+      return Left(ErrorHandler.handle(error));
+    }
+  }
 }
