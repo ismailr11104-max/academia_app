@@ -1,10 +1,18 @@
+import 'package:academia_app/core/constants/storage_keys.dart';
+import 'package:academia_app/core/services/local_storage_service/shared_preferences.dart';
+import 'package:academia_app/core/utils/app_snackbar.dart';
 import 'package:academia_app/core/utils/app_validator.dart';
 import 'package:academia_app/core/utils/colors_app.dart';
 import 'package:academia_app/core/utils/image_app.dart';
 import 'package:academia_app/core/utils/text_style_app.dart';
 import 'package:academia_app/core/widgets/custom_button.dart';
 import 'package:academia_app/core/widgets/custom_text_field.dart';
+import 'package:academia_app/feature/auth/presentation/bloc/sign_in_bloc.dart';
+import 'package:academia_app/feature/auth/presentation/bloc/sign_in_event.dart';
+import 'package:academia_app/feature/auth/presentation/bloc/sign_in_state.dart';
+import 'package:academia_app/feature/bottom_nav_bar/presentation/main_navigation_view.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class SignInForm extends StatefulWidget {
@@ -29,9 +37,13 @@ class _SignInFormState extends State<SignInForm> {
   }
 
   void _onSubmit() {
-    if (_formKey.currentState!.validate()) {
-      // هنا يتم استدعاء الـ Bloc لتسجيل الدخول
-    }
+    if (!_formKey.currentState!.validate()) return;
+    context.read<SignInBloc>().add(
+      SignInRequested(
+        email: _emailController.text.trim(),
+        password: _passwordController.text,
+      ),
+    );
   }
 
   @override
@@ -63,7 +75,9 @@ class _SignInFormState extends State<SignInForm> {
             obscureText: _isPasswordHidden,
             suffixIcon: IconButton(
               onPressed: () {
-                setState(() => _isPasswordHidden = !_isPasswordHidden);
+                setState(() {
+                  _isPasswordHidden = !_isPasswordHidden;
+                });
               },
               icon: Icon(
                 _isPasswordHidden
@@ -91,7 +105,9 @@ class _SignInFormState extends State<SignInForm> {
                         borderRadius: BorderRadius.circular(6),
                       ),
                       onChanged: (value) {
-                        setState(() => _rememberMe = value ?? false);
+                        setState(() {
+                          _rememberMe = value ?? false;
+                        });
                       },
                     ),
                   ),
@@ -105,9 +121,7 @@ class _SignInFormState extends State<SignInForm> {
                 ],
               ),
               TextButton(
-                onPressed: () {
-                  // الانتقال لشاشة نسيت كلمة المرور
-                },
+                onPressed: () {},
                 child: Text(
                   'نسيت كلمة المرور؟',
                   style: TextStyleApp.medium14.copyWith(
@@ -118,7 +132,30 @@ class _SignInFormState extends State<SignInForm> {
             ],
           ),
           const SizedBox(height: 20),
-          CustomButton(text: 'تسجيل الدخول', onPressed: _onSubmit),
+          BlocConsumer<SignInBloc, SignInState>(
+            listener: (context, state) {
+              if (state is SignInFailure) {
+                AppSnackBar.showError(context, message: state.message);
+              }
+
+              if (state is SignInSuccess) {
+                Navigator.of(context).pushNamedAndRemoveUntil(
+                  MainNavigationView.mainNavigationRoute,
+                  (route) => false,
+                );
+                PrefsManager().setBool(StorageKeys.isLoggedIn, true);
+                AppSnackBar.showSuccess(context, message: 'Login successful.');
+              }
+            },
+            builder: (context, state) {
+              final isLoading = state is SignInLoading;
+
+              return CustomButton(
+                text: isLoading ? 'جارٍ تسجيل الدخول...' : 'تسجيل الدخول',
+                onPressed: isLoading ? null : _onSubmit,
+              );
+            },
+          ),
         ],
       ),
     );
