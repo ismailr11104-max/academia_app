@@ -27,28 +27,6 @@ class SignUpBody extends StatelessWidget {
           const SignUpForm(),
           const SizedBox(height: 20),
           const OrDivider(),
-          const SizedBox(height: 20),
-          SocialAuthButton(
-            text: 'المتابعة باستخدام Google',
-            icon: SvgPicture.asset(
-              ImageApp.googleIcon,
-              width: 20,
-              height: 20,
-              fit: BoxFit.contain,
-            ),
-            onPressed: () {},
-          ),
-          const SizedBox(height: 14),
-          SocialAuthButton(
-            text: 'المتابعة باستخدام Facebook',
-            icon: SvgPicture.asset(
-              ImageApp.facebookIcon,
-              width: 20,
-              height: 20,
-              fit: BoxFit.contain,
-            ),
-            onPressed: () {},
-          ),
           const SizedBox(height: 24),
           AuthSwitchPrompt(
             questionText: 'لديك حساب بالفعل؟',

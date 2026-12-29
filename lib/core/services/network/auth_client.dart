@@ -15,4 +15,10 @@ abstract class AuthClient {
     SocialProvider provider,
     String accessToken,
   );
+
+  Future<void> signOut();
+
+  UserModel? get currentUser;
+
+  Stream<UserModel?> authStateChanges();
 }
