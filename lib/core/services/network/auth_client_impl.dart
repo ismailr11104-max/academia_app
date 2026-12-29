@@ -64,10 +64,8 @@ class AuthClientImpl implements AuthClient {
   }
 
   @override
-  Future<UserModel> signInWithIdToken(
-    SocialProvider provider,
-    String idToken,
-  ) async {
+  Future<UserModel> signInWithIdToken(SocialProvider provider,
+      String idToken,) async {
     final AuthCredential credential;
 
     switch (provider) {
@@ -96,10 +94,8 @@ class AuthClientImpl implements AuthClient {
   }
 
   @override
-  Future<UserModel> signInWithAccessToken(
-    SocialProvider provider,
-    String accessToken,
-  ) async {
+  Future<UserModel> signInWithAccessToken(SocialProvider provider,
+      String accessToken,) async {
     final AuthCredential credential;
 
     switch (provider) {
@@ -125,5 +121,28 @@ class AuthClientImpl implements AuthClient {
     }
 
     return UserModel.fromFireBase(user);
+  }
+
+  @override
+  Future<void> signOut() async {
+    await _firebaseAuth.signOut();
+  }
+
+  @override
+  UserModel? get currentUser {
+    final user = _firebaseAuth.currentUser;
+
+    if (user == null) return null;
+
+    return UserModel.fromFireBase(user);
+  }
+
+  @override
+  Stream<UserModel?> authStateChanges() {
+    return _firebaseAuth.authStateChanges().map((user) {
+      if (user == null) return null;
+
+      return UserModel.fromFireBase(user);
+    });
   }
 }
