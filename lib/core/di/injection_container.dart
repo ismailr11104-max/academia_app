@@ -17,6 +17,12 @@ import 'package:academia_app/feature/auth/domain/use_cases/sign_up_usecase.dart'
 import 'package:academia_app/feature/auth/presentation/bloc/sign_in/sign_in_bloc.dart';
 import 'package:academia_app/feature/auth/presentation/bloc/sign_up/sign_up_bloc.dart';
 import 'package:academia_app/feature/auth/presentation/bloc/social_auth/social_auth_bloc.dart';
+import 'package:academia_app/feature/categories/presentation/bloc/categories_bloc.dart';
+import 'package:academia_app/feature/categories/data/data_sources/remote/category_remote_data_source.dart';
+import 'package:academia_app/feature/categories/data/data_sources/remote/category_remote_data_source_impl.dart';
+import 'package:academia_app/feature/categories/data/repositories/category_repository_impl.dart';
+import 'package:academia_app/feature/categories/domain/repositories/category_repository.dart';
+import 'package:academia_app/feature/categories/domain/use_cases/get_categories_use_case.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get_it/get_it.dart';
@@ -71,4 +77,20 @@ Future<void> initDependencies() async {
   sl.registerFactory<SocialAuthBloc>(
     () => SocialAuthBloc(googleUseCase: sl(), facebookUseCase: sl()),
   );
+
+  // Categories
+
+  sl.registerLazySingleton<CategoryRemoteDataSource>(
+    () => CategoryRemoteDataSourceImpl(sl()),
+  );
+
+  sl.registerLazySingleton<CategoryRepository>(
+    () => CategoryRepositoryImpl(sl()),
+  );
+
+  sl.registerLazySingleton<GetCategoriesUseCase>(
+    () => GetCategoriesUseCase(sl()),
+  );
+
+  sl.registerFactory<CategoriesBloc>(() => CategoriesBloc(sl()));
 }

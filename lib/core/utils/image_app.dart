@@ -32,4 +32,5 @@ abstract class ImageApp {
       'assets/images/ic_profile_unselected.svg';
   static const String profileSelectedIcon =
       'assets/images/ic_profile_selected.svg';
+  static const String imageBanner = 'assets/images/Image_banner.png';
 }
