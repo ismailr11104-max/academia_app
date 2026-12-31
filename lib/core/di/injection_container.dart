@@ -1,5 +1,7 @@
 import 'package:academia_app/core/services/network/auth_client.dart';
 import 'package:academia_app/core/services/network/auth_client_impl.dart';
+import 'package:academia_app/core/services/network/firestore_database_client.dart';
+import 'package:academia_app/core/services/network/firestore_database_client_impl.dart';
 import 'package:academia_app/feature/auth/data/data_sources/email_auth_datasource.dart';
 import 'package:academia_app/feature/auth/data/data_sources/email_auth_datasource_impl.dart';
 import 'package:academia_app/feature/auth/data/data_sources/social_auth_datasource.dart';
@@ -15,6 +17,7 @@ import 'package:academia_app/feature/auth/domain/use_cases/sign_up_usecase.dart'
 import 'package:academia_app/feature/auth/presentation/bloc/sign_in/sign_in_bloc.dart';
 import 'package:academia_app/feature/auth/presentation/bloc/sign_up/sign_up_bloc.dart';
 import 'package:academia_app/feature/auth/presentation/bloc/social_auth/social_auth_bloc.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get_it/get_it.dart';
 
@@ -24,9 +27,13 @@ Future<void> initDependencies() async {
   // Firebase
   sl.registerLazySingleton<FirebaseAuth>(() => FirebaseAuth.instance);
 
-  // Auth Client
-  sl.registerLazySingleton<AuthClient>(() => AuthClientImpl(sl()));
+  sl.registerLazySingleton<FirebaseFirestore>(() => FirebaseFirestore.instance);
 
+  sl.registerLazySingleton<FirestoreDatabaseClient>(
+    () => FirestoreDatabaseClientImpl(sl()),
+  );
+
+  sl.registerLazySingleton<AuthClient>(() => AuthClientImpl(sl(), sl()));
   // Email Authentication
   sl.registerLazySingleton<EmailAuthDataSource>(
     () => EmailAuthDataSourceImpl(sl()),
