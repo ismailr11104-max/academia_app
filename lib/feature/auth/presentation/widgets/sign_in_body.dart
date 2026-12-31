@@ -52,7 +52,11 @@ class SignInBody extends StatelessWidget {
 
                 if (!context.mounted) return;
 
-                AppSnackBar.showSuccess(context, message: 'Login successful.');
+                AppSnackBar.showSuccess(
+                  context,
+                  message:
+                      'تم تسجيل الدخول بنجاح، أهلاً بك في منصتك التعليمية!',
+                );
 
                 Navigator.of(context).pushNamedAndRemoveUntil(
                   MainNavigationView.mainNavigationRoute,
