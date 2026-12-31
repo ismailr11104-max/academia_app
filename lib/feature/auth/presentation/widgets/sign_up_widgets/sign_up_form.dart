@@ -71,7 +71,7 @@ class _SignUpFormState extends State<SignUpForm> {
         if (state is SignUpSuccess) {
           AppSnackBar.showSuccess(
             context,
-            message: 'Account created successfully. Please sign in.',
+            message: 'تم إنشاء حسابك بنجاح! يُرجى تسجيل الدخول للبدء.',
           );
           Navigator.of(
             context,

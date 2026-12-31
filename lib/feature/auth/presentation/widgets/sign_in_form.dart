@@ -144,7 +144,11 @@ class _SignInFormState extends State<SignInForm> {
                   (route) => false,
                 );
                 PrefsManager().setBool(StorageKeys.isLoggedIn, true);
-                AppSnackBar.showSuccess(context, message: 'Login successful.');
+                AppSnackBar.showSuccess(
+                  context,
+                  message:
+                      'تم تسجيل الدخول بنجاح، أهلاً بك في منصتك التعليمية!',
+                );
               }
             },
             builder: (context, state) {

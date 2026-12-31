@@ -1,12 +1,14 @@
 import 'package:academia_app/core/enums/social_provider.dart';
 import 'package:academia_app/core/model/user_model.dart';
 import 'package:academia_app/core/services/network/auth_client.dart';
+import 'package:academia_app/core/services/network/firestore_database_client.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 class AuthClientImpl implements AuthClient {
   final FirebaseAuth _firebaseAuth;
+  final FirestoreDatabaseClient _databaseClient;
 
-  AuthClientImpl(this._firebaseAuth);
+  AuthClientImpl(this._firebaseAuth, this._databaseClient);
 
   @override
   Future<UserModel> signIn({
@@ -26,6 +28,8 @@ class AuthClientImpl implements AuthClient {
         message: 'User not found.',
       );
     }
+
+    await _databaseClient.saveUserToFirestore(user);
     return UserModel.fromFireBase(user);
   }
 
@@ -60,12 +64,15 @@ class AuthClientImpl implements AuthClient {
       );
     }
 
+    await _databaseClient.saveUserToFirestore(updatedUser, fullName: fullName);
     return UserModel.fromFireBase(updatedUser);
   }
 
   @override
-  Future<UserModel> signInWithIdToken(SocialProvider provider,
-      String idToken,) async {
+  Future<UserModel> signInWithIdToken(
+    SocialProvider provider,
+    String idToken,
+  ) async {
     final AuthCredential credential;
 
     switch (provider) {
@@ -80,7 +87,6 @@ class AuthClientImpl implements AuthClient {
     }
 
     final result = await _firebaseAuth.signInWithCredential(credential);
-
     final user = result.user;
 
     if (user == null) {
@@ -90,12 +96,15 @@ class AuthClientImpl implements AuthClient {
       );
     }
 
+    await _databaseClient.saveUserToFirestore(user);
     return UserModel.fromFireBase(user);
   }
 
   @override
-  Future<UserModel> signInWithAccessToken(SocialProvider provider,
-      String accessToken,) async {
+  Future<UserModel> signInWithAccessToken(
+    SocialProvider provider,
+    String accessToken,
+  ) async {
     final AuthCredential credential;
 
     switch (provider) {
@@ -110,7 +119,6 @@ class AuthClientImpl implements AuthClient {
     }
 
     final result = await _firebaseAuth.signInWithCredential(credential);
-
     final user = result.user;
 
     if (user == null) {
@@ -120,6 +128,7 @@ class AuthClientImpl implements AuthClient {
       );
     }
 
+    await _databaseClient.saveUserToFirestore(user);
     return UserModel.fromFireBase(user);
   }
 
