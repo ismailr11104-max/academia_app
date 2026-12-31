@@ -1,5 +1,6 @@
 import 'package:academia_app/feature/bottom_nav_bar/presentation/cubit/bottom_nav_cubit.dart';
 import 'package:academia_app/feature/bottom_nav_bar/presentation/widgets/custom_bottom_nav_bar.dart';
+import 'package:academia_app/feature/home/views/home_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -9,7 +10,7 @@ class MainNavigationView extends StatelessWidget {
   static const mainNavigationRoute = 'main_navigation';
 
   final List<Widget> _pages = const [
-    Center(child: Text('الرئيسية')),
+    HomeView(),
     Center(child: Text('استكشاف')),
     Center(child: Text('كورساتي')),
     Center(child: Text('المفضلة')),
