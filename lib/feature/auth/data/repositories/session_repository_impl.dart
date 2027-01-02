@@ -23,7 +23,7 @@ class SessionRepositoryImpl implements SessionRepository {
   @override
   Future<Either<Failure, UserEntities?>> getCurrentUser() async {
     try {
-      final user = _dataSource.getCurrentUser();
+      final user = await _dataSource.getCurrentUser();
       return Right(user);
     } catch (e) {
       return Left(ErrorHandler.handle(e));

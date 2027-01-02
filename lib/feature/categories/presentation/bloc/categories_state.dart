@@ -18,11 +18,12 @@ class CategoriesLoading extends CategoriesState {
 
 class CategoriesSuccess extends CategoriesState {
   final List<CategoryEntity> categories;
+  final String? selectedCategoryId;
 
-  const CategoriesSuccess(this.categories);
+  const CategoriesSuccess(this.categories, {this.selectedCategoryId});
 
   @override
-  List<Object?> get props => [categories];
+  List<Object?> get props => [categories, selectedCategoryId];
 }
 
 class CategoriesFailure extends CategoriesState {

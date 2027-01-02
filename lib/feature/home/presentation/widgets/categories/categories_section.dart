@@ -21,6 +21,7 @@ class CategoriesSection extends StatelessWidget {
           style: TextStyleApp.bold16.copyWith(color: ColorsApp.textPrimary),
         ),
         const SizedBox(height: 14),
+
         BlocBuilder<CategoriesBloc, CategoriesState>(
           builder: (context, state) {
             if (state is CategoriesLoading) {
@@ -79,7 +80,15 @@ class CategoriesSection extends StatelessWidget {
                 );
               }
 
-              return CategoriesList(categories: state.categories);
+              return CategoriesList(
+                categories: state.categories,
+                selectedCategoryId: state.selectedCategoryId,
+                onCategorySelected: (categoryId) {
+                  context.read<CategoriesBloc>().add(
+                    SelectCategoryEvent(categoryId),
+                  );
+                },
+              );
             }
 
             return const SizedBox(

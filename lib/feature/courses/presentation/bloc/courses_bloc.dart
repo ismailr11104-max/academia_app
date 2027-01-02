@@ -17,7 +17,6 @@ class CoursesBloc extends Bloc<CoursesEvent, CoursesState> {
     emit(const CoursesLoading());
 
     final result = await _getCoursesUseCase();
-
     result.fold(
       (failure) => emit(CoursesFailure(failure.message)),
       (courses) => emit(CoursesSuccess(courses)),

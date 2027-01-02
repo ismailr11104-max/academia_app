@@ -8,7 +8,6 @@ class CourseEntity extends Equatable {
   final int durationInMinutes;
   final String instructorId;
   final String instructorName;
-  final bool isBestSeller;
   final bool isPublished;
   final int lessonsCount;
   final String level;
@@ -19,6 +18,9 @@ class CourseEntity extends Equatable {
   final DateTime createdAt;
   final DateTime updatedAt;
   final List<String> whatYouWillLearn;
+  static const int bestSellerMinimumStudents = 30;
+
+  bool get isBestSeller => studentsCount >= bestSellerMinimumStudents;
 
   const CourseEntity({
     required this.id,
@@ -28,7 +30,6 @@ class CourseEntity extends Equatable {
     required this.durationInMinutes,
     required this.instructorId,
     required this.instructorName,
-    required this.isBestSeller,
     required this.isPublished,
     required this.lessonsCount,
     required this.level,
@@ -50,7 +51,6 @@ class CourseEntity extends Equatable {
     durationInMinutes,
     instructorId,
     instructorName,
-    isBestSeller,
     isPublished,
     lessonsCount,
     level,
