@@ -4,16 +4,23 @@ import 'package:academia_app/core/services/network/firestore_database_client.dar
 import 'package:academia_app/core/services/network/firestore_database_client_impl.dart';
 import 'package:academia_app/feature/auth/data/data_sources/email_auth_datasource.dart';
 import 'package:academia_app/feature/auth/data/data_sources/email_auth_datasource_impl.dart';
+import 'package:academia_app/feature/auth/data/data_sources/session_data_source.dart';
+import 'package:academia_app/feature/auth/data/data_sources/session_data_source_impl.dart';
 import 'package:academia_app/feature/auth/data/data_sources/social_auth_datasource.dart';
 import 'package:academia_app/feature/auth/data/data_sources/social_auth_datasource_impl.dart';
 import 'package:academia_app/feature/auth/data/repositories/email_auth_repository_impl.dart';
+import 'package:academia_app/feature/auth/data/repositories/session_repository_impl.dart';
 import 'package:academia_app/feature/auth/data/repositories/social_auth_repository_impl.dart';
 import 'package:academia_app/feature/auth/domain/repositories/email_auth_repository.dart';
+import 'package:academia_app/feature/auth/domain/repositories/session_repository.dart';
 import 'package:academia_app/feature/auth/domain/repositories/social_auth_repository.dart';
+import 'package:academia_app/feature/auth/domain/use_cases/auth_state_changes_use_case.dart';
 import 'package:academia_app/feature/auth/domain/use_cases/sign_in_usecase.dart';
 import 'package:academia_app/feature/auth/domain/use_cases/sign_in_with_facebook_usecase.dart';
 import 'package:academia_app/feature/auth/domain/use_cases/sign_in_with_google_usecase.dart';
+import 'package:academia_app/feature/auth/domain/use_cases/sign_out_use_case.dart';
 import 'package:academia_app/feature/auth/domain/use_cases/sign_up_usecase.dart';
+import 'package:academia_app/feature/auth/presentation/bloc/session/session_bloc.dart';
 import 'package:academia_app/feature/auth/presentation/bloc/sign_in/sign_in_bloc.dart';
 import 'package:academia_app/feature/auth/presentation/bloc/sign_up/sign_up_bloc.dart';
 import 'package:academia_app/feature/auth/presentation/bloc/social_auth/social_auth_bloc.dart';
@@ -110,4 +117,23 @@ Future<void> initDependencies() async {
   sl.registerLazySingleton<GetCoursesUseCase>(() => GetCoursesUseCase(sl()));
 
   sl.registerFactory<CoursesBloc>(() => CoursesBloc(sl()));
+
+  // Session
+
+  sl.registerLazySingleton<SessionDataSource>(
+    () => SessionDataSourceImpl(sl(), sl()),
+  );
+
+  sl.registerLazySingleton<SessionRepository>(
+    () => SessionRepositoryImpl(sl()),
+  );
+  sl.registerLazySingleton<AuthStateChangesUseCase>(
+    () => AuthStateChangesUseCase(sl()),
+  );
+
+  sl.registerLazySingleton<SignOutUseCase>(() => SignOutUseCase(sl()));
+
+  sl.registerFactory<SessionBloc>(
+    () => SessionBloc(authStateChangesUseCase: sl(), signOutUseCase: sl()),
+  );
 }

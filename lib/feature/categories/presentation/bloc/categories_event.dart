@@ -10,3 +10,12 @@ abstract class CategoriesEvent extends Equatable {
 class GetCategoriesEvent extends CategoriesEvent {
   const GetCategoriesEvent();
 }
+
+class SelectCategoryEvent extends CategoriesEvent {
+  final String categoryId;
+
+  const SelectCategoryEvent(this.categoryId);
+
+  @override
+  List<Object?> get props => [categoryId];
+}

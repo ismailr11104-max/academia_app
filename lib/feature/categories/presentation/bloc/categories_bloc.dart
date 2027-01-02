@@ -9,6 +9,7 @@ class CategoriesBloc extends Bloc<CategoriesEvent, CategoriesState> {
   CategoriesBloc(this._getCategoriesUseCase)
     : super(const CategoriesInitial()) {
     on<GetCategoriesEvent>(_onGetCategories);
+    on<SelectCategoryEvent>(_onSelectCategory);
   }
 
   Future<void> _onGetCategories(
@@ -18,9 +19,34 @@ class CategoriesBloc extends Bloc<CategoriesEvent, CategoriesState> {
     emit(const CategoriesLoading());
 
     final result = await _getCategoriesUseCase();
-    result.fold(
-      (failure) => emit(CategoriesFailure(failure.message)),
-      (categories) => emit(CategoriesSuccess(categories)),
-    );
+
+    result.fold((failure) => emit(CategoriesFailure(failure.message)), (
+      categories,
+    ) {
+      emit(
+        CategoriesSuccess(
+          categories,
+          selectedCategoryId: categories.isNotEmpty
+              ? categories.first.id
+              : null,
+        ),
+      );
+    });
+  }
+
+  void _onSelectCategory(
+    SelectCategoryEvent event,
+    Emitter<CategoriesState> emit,
+  ) {
+    final currentState = state;
+
+    if (currentState is CategoriesSuccess) {
+      emit(
+        CategoriesSuccess(
+          currentState.categories,
+          selectedCategoryId: event.categoryId,
+        ),
+      );
+    }
   }
 }
