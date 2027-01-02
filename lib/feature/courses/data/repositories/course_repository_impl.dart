@@ -7,13 +7,15 @@ import 'package:dartz/dartz.dart';
 
 class CourseRepositoryImpl implements CourseRepository {
   final CourseRemoteDataSource _remoteDataSource;
+
   CourseRepositoryImpl(this._remoteDataSource);
+
   @override
   Future<Either<Failure, List<CourseEntity>>> getCourses() async {
     try {
       final courses = await _remoteDataSource.getCourses();
       return Right(courses);
-    } catch (error) {
+    } catch (error, stackTrace) {
       return Left(ErrorHandler.handle(error));
     }
   }
